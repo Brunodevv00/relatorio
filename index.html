@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisa de Campo - Projeto Transformação</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f3f6fa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 850px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 24px;
+      color: #1e3a8a;
+      margin: 0;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 40px;
+      color: #1e3a8a;
+      page-break-inside: avoid;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-size: 14px;
+      page-break-inside: avoid;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .section {
+      page-break-inside: avoid; /* evita corte de cada seção */
+      margin-bottom: 40px;
+    }
+
+    .page {
+      page-break-after: always; /* cada página terá até 2 seções */
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #1e40af;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #555;
+      border-top: 1px solid #ccc;
+      margin-top: 40px;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formulario">
+    <header>
+      <h1>PESQUISA DE CAMPO</h1>
+    </header>
+
+    <!-- PÁGINA 1: Seções 1 e 2 -->
+    <div class="page">
+      <div class="section">
+        <h2>1. Dados Iniciais</h2>
+        <label>Nome (opcional)</label>
+        <input type="text" id="nome" />
+
+        <label>Idade</label>
+        <select id="idade">
+          <option>15 a 20 anos</option><option>21 a 29 anos</option>
+          <option>30 a 39 anos</option><option>40 a 49 anos</option>
+          <option>50 a 59 anos</option><option>60 ou +</option>
+        </select>
+
+        <label>Identificação</label>
+        <select id="identificacao">
+          <option>Menino</option><option>Menina</option>
+          <option>Outro</option><option>Prefiro não dizer</option>
+        </select>
+
+        <label>Tempo no bairro</label>
+        <select id="tempoBairro">
+          <option>Menos de 1 ano</option><option>1 a 3 anos</option>
+          <option>4 a 6 anos</option><option>Mais de 6 anos</option>
+          <option>Desde que nasci</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <h2>2. Infraestrutura</h2>
+        <label>Qualidade das ruas e calçadas</label>
+        <select id="ruas">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+
+        <label>Iluminação pública</label>
+        <select id="iluminacao">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+
+        <label>Abastecimento de água</label>
+        <select id="agua">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+
+        <label>Coleta de lixo</label>
+        <select id="lixo">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+
+        <label>Esgotamento sanitário</label>
+        <select id="esgoto">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PÁGINA 2: Seções 3 e 4 -->
+    <div class="page">
+      <div class="section">
+        <h2>3. Segurança</h2>
+        <label>Como avalia a segurança no bairro?</label>
+        <select id="seguranca">
+          <option>Muito Segura</option><option>Segura</option><option>Neutra</option><option>Insegura</option><option>Muito Insegura</option>
+        </select>
+
+        <label>Presença de câmeras ou policiamento ajudaria?</label>
+        <select id="camera">
+          <option>Sim</option><option>Não</option><option>Talvez</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <h2>4. Serviços e Lazer</h2>
+        <label>Oferta de serviços básicos</label>
+        <select id="servicos">
+          <option>Excelente</option><option>Boa</option><option>Regular</option><option>Ruim</option><option>Péssima</option>
+        </select>
+
+        <label>Existem áreas verdes? Se sim, como avalia?</label>
+        <input type="text" id="areas" />
+
+        <label>Locais de lazer e esportes?</label>
+        <input type="text" id="lazer" />
+
+        <label>Opinião sobre segurança e conservação desses locais</label>
+        <textarea id="conservacao"></textarea>
+      </div>
+    </div>
+
+    <!-- PÁGINA 3: Seção 5 -->
+    <div class="page">
+      <div class="section">
+        <h2>5. Mobilidade Urbana</h2>
+        <label>A falta de transporte público afeta o seu dia?</label>
+        <select id="transporteAfeta">
+          <option>Sim</option><option>Não</option><option>Um pouco</option>
+        </select>
+
+        <label>Maiores dificuldades causadas pela ausência de transporte</label>
+        <textarea id="dificuldades"></textarea>
+
+        <label>Como costuma se deslocar?</label>
+        <textarea id="deslocamento"></textarea>
+
+        <label>A falta de transporte afeta o comércio local?</label>
+        <select id="comercio">
+          <option>Sim</option><option>Não</option><option>Em parte</option>
+        </select>
+
+        <label>Prejudica o acesso a serviços públicos?</label>
+        <select id="servicosPublicos">
+          <option>Sim</option><option>Não</option><option>Às vezes</option>
+        </select>
+
+        <label>Influencia na segurança?</label>
+        <select id="segurancaTransporte">
+          <option>Sim</option><option>Não</option><option>Às vezes</option>
+        </select>
+
+        <label>O que poderia ser feito para melhorar?</label>
+        <textarea id="melhorias"></textarea>
+
+        <label>De 0 a 10, quanto prejudica a qualidade de vida?</label>
+        <input type="number" min="0" max="10" id="nota" />
+      </div>
+    </div>
+
+    <!-- PÁGINA 4: Seção 6 -->
+    <div class="page">
+      <div class="section">
+        <h2>6. Sugestões e Comentários</h2>
+        <label>O que gostaria de ver melhorado no bairro?</label>
+        <textarea id="melhorar"></textarea>
+
+        <label>Maior dificuldade de morar aqui</label>
+        <textarea id="dificuldade"></textarea>
+
+        <label>Sugestão para melhorar a qualidade de vida</label>
+        <textarea id="sugestao"></textarea>
+      </div>
+    </div>
+
+    <button class="btn" onclick="gerarPDF()">Gerar Relatório em PDF</button>
+
+    <footer>
+      Turma 2025.29.243 – Serrinha-BA<br>
+      Curso de Qualificação em Serviços Administrativos
+    </footer>
+  </div>
+
+  <script>
+    function gerarPDF() {
+      const elemento = document.getElementById('formulario');
+      const botao = document.querySelector('.btn');
+
+      // Remove o botão temporariamente
+      botao.style.display = 'none';
+
+      window.scrollTo(0, 0);
+
+      const opt = {
+        margin: [40, 20, 40, 20],
+        filename: 'relatorio_pesquisa_senac.pdf',
+        image: { type: 'jpeg', quality: 1 },
+        html2canvas: { scale: 3, useCORS: true, allowTaint: true },
+        jsPDF: { unit: 'pt', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'] }
+      };
+
+      setTimeout(() => {
+        html2pdf().set(opt).from(elemento).save().then(() => {
+          // Reexibe o botão
+          botao.style.display = 'block';
+        });
+      }, 500);
+    }
+  </script>
+</body>
+</html>
